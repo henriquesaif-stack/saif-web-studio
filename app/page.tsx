@@ -9,6 +9,7 @@ import { Header } from '../components/header';
 import { QuoteForm } from '../components/quote-form';
 import { Reveal } from '../components/reveal';
 import { getSiteOrigin } from '../lib/deployment';
+import { portfolioProjects } from '../lib/portfolio';
 import { contactUrl, instagramUrl, navigation, seoDescription, studioName, whatsAppNumber } from '../lib/studio';
 import { ProjectWalkthrough } from './project-walkthrough';
 
@@ -47,24 +48,48 @@ const questions = [
   { question: 'Meu site poderá aparecer no Google?', answer: 'Sim. Preparamos a estrutura técnica, os metadados e o sitemap para que os buscadores possam encontrar o site. A inclusão e a posição nos resultados seguem os critérios do Google.' },
 ];
 
-const projectUrl = 'https://www.docemarias.com.br/';
+type PortfolioProject = (typeof portfolioProjects)[number];
 
-function ProjectMockup() {
+function ProjectMockup({ desktop, mobile }: Pick<PortfolioProject, 'desktop' | 'mobile'>) {
   return (
     <figure className="project-visual">
       <div className="project-grid" aria-hidden="true" />
       <div className="computer">
         <div className="computer-display">
-          <Image src="/doce-desktop.webp" alt="Página inicial da Doce Marias no computador, com a marca e cafés em destaque" width={1350} height={900} sizes="(max-width: 680px) 84vw, (max-width: 1000px) 66vw, 575px" />
+          <Image {...desktop} sizes="(max-width: 680px) 84vw, (max-width: 1000px) 66vw, 575px" />
         </div>
         <div className="computer-base" aria-hidden="true" />
       </div>
       <div className="phone">
         <div className="phone-display">
-          <Image src="/doce-mobile.webp" alt="Captura da página inicial da Doce Marias no celular" width={374} height={844} sizes="(max-width: 680px) 23vw, 144px" />
+          <Image {...mobile} sizes="(max-width: 680px) 23vw, 144px" />
         </div>
       </div>
     </figure>
+  );
+}
+
+function ProjectCard({ project }: { project: PortfolioProject }) {
+  const titleId = `project-${project.id}-title`;
+  const LabelIcon = project.labelIcon;
+
+  return (
+    <article className="project" data-reveal aria-labelledby={titleId}>
+      <ProjectMockup desktop={project.desktop} mobile={project.mobile} />
+      <div className="project-copy">
+        <p className="project-location"><LabelIcon size={16} aria-hidden="true" /> {project.label}</p>
+        <h3 id={titleId}>{project.title}</h3>
+        <p>{project.description}</p>
+        <ul className="project-features" role="list">
+          {project.features.map(feature => (
+            <li key={feature}><BadgeCheck size={18} aria-hidden="true" /> {feature}</li>
+          ))}
+        </ul>
+        <a className="button button-outline project-link" href={project.url} target="_blank" rel="noopener noreferrer">
+          {project.linkLabel} <ExternalLink size={15} aria-hidden="true" />
+        </a>
+      </div>
+    </article>
   );
 }
 
@@ -113,24 +138,16 @@ export default function Home() {
           <div className="container">
             <div className="section-header" data-reveal>
               <p className="eyebrow">Portfólio</p>
-              <h2 id="portfolio-title">Da vitrine ao WhatsApp.</h2>
+              <h2 id="portfolio-title">Projetos em destaque.</h2>
             </div>
-            <article className="project" data-reveal aria-labelledby="project-title">
-              <ProjectMockup />
-              <div className="project-copy">
-                <p className="project-location"><MapPin size={16} aria-hidden="true" /> Paranaguá, PR</p>
-                <h3 id="project-title">Doce Marias</h3>
-                <p>Desenvolvemos o site da confeitaria para apresentar sua história, facilitar a consulta ao cardápio e organizar encomendas pelo WhatsApp.</p>
-                <ul className="project-features" role="list">
-                  <li><BadgeCheck size={18} aria-hidden="true" /> Cardápio com filtros e carrinho</li>
-                  <li><BadgeCheck size={18} aria-hidden="true" /> Encomendas pelo WhatsApp</li>
-                  <li><BadgeCheck size={18} aria-hidden="true" /> Galeria, mapa e horários da loja</li>
-                  <li><BadgeCheck size={18} aria-hidden="true" /> Layout responsivo e SEO técnico</li>
-                </ul>
-                <a className="button button-outline project-link" href={projectUrl} target="_blank" rel="noopener noreferrer">Visitar projeto <ExternalLink size={15} aria-hidden="true" /></a>
-              </div>
-            </article>
-            <ProjectWalkthrough />
+            <div className="portfolio-projects">
+              {portfolioProjects.map(project => (
+                <div key={project.id}>
+                  <ProjectCard project={project} />
+                  {project.id === 'doce-marias' && <ProjectWalkthrough />}
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 

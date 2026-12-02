@@ -250,6 +250,7 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
 .service p, .strengths p, .steps p { margin-top: .45rem; color: var(--muted); line-height: 1.55; }
 
 .portfolio-section { padding-top: clamp(3.25rem, 6vw, 5.5rem); background: #080b15; }
+.portfolio-projects { display: grid; gap: clamp(1.65rem, 4vw, 3rem); }
 .project {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
