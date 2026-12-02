@@ -10,6 +10,7 @@ import { QuoteForm } from '../components/quote-form';
 import { Reveal } from '../components/reveal';
 import { getSiteOrigin } from '../lib/deployment';
 import { contactUrl, instagramUrl, navigation, seoDescription, studioName, whatsAppNumber } from '../lib/studio';
+import { ProjectWalkthrough } from './project-walkthrough';
 
 const services = [
   { icon: CodeXml, title: 'Sites profissionais', description: 'Projetos sob medida para negócios que precisam apresentar o que fazem e facilitar o contato com clientes.' },
@@ -96,7 +97,7 @@ export default function Home() {
             <div className="hero-copy">
               <p className="eyebrow hero-eyebrow"><span aria-hidden="true" /> Estúdio de desenvolvimento web</p>
               <h1 id="hero-title">Transformamos negócios em <em>experiências digitais.</em></h1>
-              <p className="hero-description">Criamos sites personalizados para empresas, com design próprio, navegação fluida e um caminho simples até o primeiro contato.</p>
+              <p className="hero-description">Criamos sites sob medida para empresas que querem apresentar seus serviços, receber pedidos e facilitar o contato pelo WhatsApp.</p>
               <div className="hero-actions flex flex-wrap items-center gap-3">
                 <a className="button button-primary" href="#contato">Solicitar orçamento</a>
                 <a className="button button-outline" href="#portfolio">Conhecer projetos</a>
@@ -105,6 +106,31 @@ export default function Home() {
             <div className="hero-art" aria-hidden="true">
               <Image src="/studio-ribbon.webp" alt="" width={1024} height={1024} fetchPriority="high" loading="eager" sizes="(max-width: 840px) 92vw, (max-width: 1200px) 46vw, 525px" />
             </div>
+          </div>
+        </section>
+
+        <section className="section portfolio-section" id="portfolio" tabIndex={-1} aria-labelledby="portfolio-title">
+          <div className="container">
+            <div className="section-header" data-reveal>
+              <p className="eyebrow">Portfólio</p>
+              <h2 id="portfolio-title">Da vitrine ao WhatsApp.</h2>
+            </div>
+            <article className="project" data-reveal aria-labelledby="project-title">
+              <ProjectMockup />
+              <div className="project-copy">
+                <p className="project-location"><MapPin size={16} aria-hidden="true" /> Paranaguá, PR</p>
+                <h3 id="project-title">Doce Marias</h3>
+                <p>Desenvolvemos o site da confeitaria para apresentar sua história, facilitar a consulta ao cardápio e organizar encomendas pelo WhatsApp.</p>
+                <ul className="project-features" role="list">
+                  <li><BadgeCheck size={18} aria-hidden="true" /> Cardápio com filtros e carrinho</li>
+                  <li><BadgeCheck size={18} aria-hidden="true" /> Encomendas pelo WhatsApp</li>
+                  <li><BadgeCheck size={18} aria-hidden="true" /> Galeria, mapa e horários da loja</li>
+                  <li><BadgeCheck size={18} aria-hidden="true" /> Layout responsivo e SEO técnico</li>
+                </ul>
+                <a className="button button-outline project-link" href={projectUrl} target="_blank" rel="noopener noreferrer">Visitar projeto <ExternalLink size={15} aria-hidden="true" /></a>
+              </div>
+            </article>
+            <ProjectWalkthrough />
           </div>
         </section>
 
@@ -129,36 +155,12 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section portfolio-section" id="portfolio" tabIndex={-1} aria-labelledby="portfolio-title">
-          <div className="container">
-            <div className="section-header" data-reveal>
-              <p className="eyebrow">Portfólio</p>
-              <h2 id="portfolio-title">Um projeto no ar.</h2>
-            </div>
-            <article className="project" data-reveal aria-labelledby="project-title">
-              <ProjectMockup />
-              <div className="project-copy">
-                <p className="project-location"><MapPin size={16} aria-hidden="true" /> Paranaguá, PR</p>
-                <h3 id="project-title">Doce Marias</h3>
-                <p>Desenvolvemos o site da confeitaria para apresentar sua história, facilitar a consulta ao cardápio e organizar encomendas pelo WhatsApp.</p>
-                <ul className="project-features" role="list">
-                  <li><BadgeCheck size={18} aria-hidden="true" /> Cardápio com filtros e carrinho</li>
-                  <li><BadgeCheck size={18} aria-hidden="true" /> Encomendas pelo WhatsApp</li>
-                  <li><BadgeCheck size={18} aria-hidden="true" /> Galeria, mapa e horários da loja</li>
-                  <li><BadgeCheck size={18} aria-hidden="true" /> Layout responsivo e SEO técnico</li>
-                </ul>
-                <a className="button button-outline project-link" href={projectUrl} target="_blank" rel="noopener noreferrer">Visitar projeto <ExternalLink size={15} aria-hidden="true" /></a>
-              </div>
-            </article>
-          </div>
-        </section>
-
         <section className="section studio-section" id="diferenciais" tabIndex={-1} aria-labelledby="studio-title">
           <div className="container studio-inner">
             <div className="section-header" data-reveal>
               <p className="eyebrow">Por que a Saif</p>
               <h2 id="studio-title">Um site pensado para o seu negócio.</h2>
-              <p>Seu site precisa apresentar bem a empresa e funcionar quando um cliente decide conhecer, pedir ou comprar.</p>
+              <p>Aqui na Saif, começamos perguntando o que seu cliente precisa fazer no site. Essa resposta orienta o conteúdo, o design e as funcionalidades.</p>
             </div>
             <ul className="strengths" role="list" data-reveal>
               {strengths.map(({ icon: Icon, title, description }) => (
@@ -213,6 +215,14 @@ export default function Home() {
               <p className="eyebrow">Contato</p>
               <h2 id="contact-title">Vamos falar sobre seu projeto?</h2>
               <p>Conte o que sua empresa precisa. A conversa ajuda a definir o escopo e preparar um orçamento para você.</p>
+              <div className="delivery">
+                <h3>O que a entrega pode incluir</h3>
+                <ul role="list">
+                  <li><BadgeCheck size={16} aria-hidden="true" /> Site publicado e adaptado a celulares</li>
+                  <li><BadgeCheck size={16} aria-hidden="true" /> Configuração do domínio e da hospedagem</li>
+                  <li><BadgeCheck size={16} aria-hidden="true" /> Orientação para futuras atualizações</li>
+                </ul>
+              </div>
               <ul className="contact-links" role="list">
                 <li><a href={contactUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={20} aria-hidden="true" /> Conversar no WhatsApp</a></li>
                 <li><a href={instagramUrl} target="_blank" rel="noopener noreferrer"><Camera size={20} aria-hidden="true" /> @saifwebstudio</a></li>
