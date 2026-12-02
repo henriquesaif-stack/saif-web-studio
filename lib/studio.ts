@@ -15,8 +15,8 @@ export function whatsAppUrl(message: string) {
 export const contactUrl = whatsAppUrl('Olá, Saif Web Studio! Gostaria de conversar sobre um projeto de site.');
 
 export const navigation = [
-  { href: '#servicos', label: 'Serviços' },
   { href: '#portfolio', label: 'Portfólio' },
+  { href: '#servicos', label: 'Serviços' },
   { href: '#processo', label: 'Processo' },
   { href: '#perguntas', label: 'FAQ' },
 ];
