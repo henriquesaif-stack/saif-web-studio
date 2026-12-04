@@ -5,10 +5,11 @@ import { Menu, X } from 'lucide-react';
 import { navigation } from '../lib/studio';
 import { Brand } from './brand';
 
-export function Header() {
+export function Header({ activePage }: { activePage?: '/experiencias' }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
+  const pageHref = (href: string) => activePage && href.startsWith('#') ? '/' + href : href;
 
   useEffect(() => {
     if (!open) return;
@@ -36,19 +37,25 @@ export function Header() {
   }, [open]);
 
   function followSection(event: React.MouseEvent<HTMLAnchorElement>) {
-    const target = document.getElementById(event.currentTarget.hash.slice(1));
+    const { hash, pathname } = event.currentTarget;
     setOpen(false);
-    target?.focus({ preventScroll: true });
+    if (hash && pathname === window.location.pathname) {
+      document.getElementById(hash.slice(1))?.focus({ preventScroll: true });
+    }
   }
 
   return (
     <header className="site-header" ref={header}>
       <div className="container header-inner">
-        <div onClick={() => setOpen(false)}><Brand /></div>
+        <div onClick={() => setOpen(false)}><Brand href={pageHref('#inicio')} /></div>
         <nav className="desktop-nav" aria-label="Navegação principal">
-          {navigation.map(item => <a key={item.href} href={item.href}>{item.label}</a>)}
+          {navigation.map(item => (
+            <a key={item.href} href={pageHref(item.href)} aria-current={item.href === activePage ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))}
         </nav>
-        <a className="button button-outline desktop-quote" href="#contato">Solicitar orçamento</a>
+        <a className="button button-outline desktop-quote" href={pageHref('#contato')}>Solicitar orçamento</a>
         <button
           type="button"
           ref={toggle}
@@ -61,8 +68,12 @@ export function Header() {
           {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
         </button>
         <nav id="mobile-navigation" className="mobile-nav" aria-label="Navegação móvel" hidden={!open}>
-          {navigation.map(item => <a key={item.href} href={item.href} onClick={followSection}>{item.label}</a>)}
-          <a className="button button-primary" href="#contato" onClick={followSection}>Solicitar orçamento</a>
+          {navigation.map(item => (
+            <a key={item.href} href={pageHref(item.href)} aria-current={item.href === activePage ? 'page' : undefined} onClick={followSection}>
+              {item.label}
+            </a>
+          ))}
+          <a className="button button-primary" href={pageHref('#contato')} onClick={followSection}>Solicitar orçamento</a>
         </nav>
       </div>
     </header>
