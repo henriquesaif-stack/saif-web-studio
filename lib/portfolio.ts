@@ -1,4 +1,4 @@
-import { Building2, MapPin } from 'lucide-react';
+import { Building2, CakeSlice, MapPin } from 'lucide-react';
 
 export const portfolioProjects = [
   {
@@ -52,6 +52,32 @@ export const portfolioProjects = [
       alt: 'Página inicial da Chave Certa Imóveis no celular, com acesso ao catálogo e à busca',
       width: 360,
       height: 750,
+    },
+  },
+  {
+    id: 'entre-camadas',
+    title: 'Entre Camadas',
+    label: 'Confeitaria · Projeto autoral',
+    labelIcon: CakeSlice,
+    description: 'Site conceito para uma confeitaria fictícia. A rolagem acompanha a ganache descendo, a fatia revelando o recheio e o bolo aparecendo na embalagem.',
+    features: [
+      'Animações que avançam e voltam com a rolagem',
+      'Navegação responsiva com mouse ou toque',
+      'Versão estática para movimento reduzido',
+    ],
+    url: 'https://henriquesaif-stack.github.io/entre-camadas/',
+    linkLabel: 'Visitar site',
+    desktop: {
+      src: '/entre-camadas-desktop.webp',
+      alt: 'Site Entre Camadas no computador, com a fatia separada e o recheio de chocolate à vista',
+      width: 1250,
+      height: 781,
+    },
+    mobile: {
+      src: '/entre-camadas-mobile.webp',
+      alt: 'Site Entre Camadas no celular, com um fio de ganache sendo derramado sobre o bolo',
+      width: 390,
+      height: 844,
     },
   },
 ];
