@@ -1,6 +1,6 @@
-export function Brand() {
+export function Brand({ href = '#inicio' }: { href?: string }) {
   return (
-    <a className="brand" href="#inicio" aria-label="Saif Web Studio, início">
+    <a className="brand" href={href} aria-label="Saif Web Studio, início">
       <span className="brand-symbol" aria-hidden="true">
         <svg viewBox="0 0 40 40" fill="none">
           <path d="M13 7h19l-4.5 7H10.2L13 7Z" fill="currentColor" />

@@ -16,6 +16,7 @@ export const contactUrl = whatsAppUrl('Olá, Saif Web Studio! Gostaria de conver
 
 export const navigation = [
   { href: '#portfolio', label: 'Portfólio' },
+  { href: '/experiencias', label: 'Experiências' },
   { href: '#servicos', label: 'Serviços' },
   { href: '#processo', label: 'Processo' },
   { href: '#perguntas', label: 'FAQ' },
